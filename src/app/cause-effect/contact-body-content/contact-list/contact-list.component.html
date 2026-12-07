@@ -1,0 +1,31 @@
+<h2 id="titulo-lista" class="px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+    Contatos ({{ contacts().length }})
+</h2>
+
+<ul class="space-y-1" role="list">
+    
+    @for (contact of contacts(); track contact.id) {
+        @let isSelected = selectedContact()?.id === contact.id;
+
+        <li>
+            <button
+                type="button"
+                [attr.aria-pressed]="isSelected"
+                (click)="onClick(contact)"
+                class="group flex w-full items-center gap-3 rounded-xl border-l-4 px-3 py-3 text-left text-base
+                        transition-all duration-300 ease-in-out
+                        focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300
+                        motion-reduce:transition-none"
+                [class]="isSelected
+                    ? 'border-amber-300 bg-indigo-600 font-semibold text-white shadow-md'
+                    : 'border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900'">
+
+                <app-contact-avatar [name]="contact.name"/>
+
+                <span class="truncate">{{ contact.name }}</span>
+            </button>
+        </li>
+    }
+    
+</ul>
+

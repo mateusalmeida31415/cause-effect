@@ -1,0 +1,52 @@
+<div aria-live="polite" aria-atomic="true">
+    @if (selectedContact(); as contact) {
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <app-contact-avatar size="lg" [name]="contact.name"/>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Detalhes do contato</p>
+                <h2 id="titulo-detalhes" tabindex="-1"
+                    class="text-2xl font-bold text-slate-900 focus:outline-none sm:text-3xl">{{contact.name}}</h2>
+            </div>
+        </div>
+
+        <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-4 sm:col-span-2">
+                <dt class="text-sm font-medium text-slate-500">Nome completo</dt>
+                <dd class="mt-1 text-lg font-semibold text-slate-900">{{contact.name}}</dd>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4 sm:col-span-2">
+                <dt class="text-sm font-medium text-slate-500">Endereço</dt>
+                <dd class="mt-1 text-lg text-slate-900">
+                    <address class="not-italic">
+                        {{contact.street}}<br />
+                        {{contact.city}} – {{contact.state}}, {{contact.country}}
+                    </address>
+                </dd>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+                <dt class="text-sm font-medium text-slate-500">Telefone</dt>
+                <dd class="mt-1 text-lg text-slate-900">
+                    @if(phoneHref(); as href ){
+                        <a [href]="href"
+                            class="font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-900 focus-visible:rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300">
+                            {{ contact.telephone }}
+                        </a>
+                    }
+                </dd>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+                <dt class="text-sm font-medium text-slate-500">Aniversário</dt>
+                <dd class="mt-1 text-lg text-slate-900">
+                    <time [attr.datetime]="contact.birthday">{{ contact.birthday | date:"d 'de' MMMM 'de' y":'UTC' }}</time>
+                </dd>
+            </div>
+        </dl>
+    }@else{
+        <div class="flex flex-col items-center justify-center py-12 text-center">
+            <div aria-hidden="true" class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-3xl">👈</div>
+            <h2 id="titulo-detalhes" class="text-xl font-semibold text-slate-700">Nenhum contato selecionado</h2>
+            <p class="mt-2 max-w-sm text-slate-500">Escolha um nome na lista para ver nome completo, endereço, telefone e aniversário.</p>
+        </div>
+    }
+</div>
+

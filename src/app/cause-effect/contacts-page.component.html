@@ -1,0 +1,8 @@
+<header appHeader></header>
+
+<main appBody>
+  <section appContactList [contacts]="contacts()" [selectedContact]="selectedContact()" (onSelected)="onSelectContact($event)"></section>
+  <section appContactDetails [selectedContact]="selectedContact()"></section>
+</main>
+
+<footer appFooter></footer>
