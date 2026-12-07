@@ -16,7 +16,7 @@ Os contatos utilizados nesta versão são dados de demonstração definidos no s
 
 ## Demonstração
 
-![Interface do CauseEffect](./assets/preview.gif)
+![Interface do CauseEffect](./assets/preview.png)
 
 
 ## Funcionalidades
