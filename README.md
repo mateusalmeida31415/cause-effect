@@ -229,7 +229,7 @@ Acesse `http://localhost:4200`.
 - [ ] Publicar a aplicação.
 
 ## Referências
-
+- [Exercício](https://github.com/florinpop17/app-ideas/blob/master/Projects/1-Beginner/Cause-Effect-App.md)
 - [Angular](https://angular.dev/)
 - [Angular Signals](https://angular.dev/guide/signals)
 - [Angular Component Inputs](https://angular.dev/guide/components/inputs)
@@ -237,5 +237,6 @@ Acesse `http://localhost:4200`.
 - [Angular Pipes](https://angular.dev/guide/templates/pipes)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [TypeScript](https://www.typescriptlang.org/)
+
 
 Projeto desenvolvido como parte da minha jornada de aprendizagem prática em desenvolvimento de software.
